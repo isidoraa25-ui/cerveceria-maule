@@ -1,0 +1,237 @@
+:root {
+    --amber: #ffc107;
+    --dark-bg: #121212;
+    --black: #000000;
+}
+
+body {
+    background-color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+}
+
+/* Header Moderno */
+.bg-black-transparent {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 2px;
+}
+
+.logo span { color: var(--amber); }
+
+.nav-links {
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--amber); }
+
+.btn-hamburguesa {
+    background: none;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    font-size: 1.5rem;
+    padding: 5px 12px;
+}
+
+/* Portada (Hero) con Imagen */
+.hero-section {
+    height: 90vh;
+    background: url('https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=2070') center/cover;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9));
+}
+
+.text-amber { color: var(--amber); }
+
+.btn-amber {
+    background-color: var(--amber);
+    color: #000;
+    border-radius: 0;
+    transition: 0.3s;
+}
+
+.btn-amber:hover {
+    background-color: #e0a800;
+    transform: translateY(-3px);
+}
+
+/* Galería Moderna */
+.gallery-wrapper {
+    max-width: 800px;
+    border: 10px solid #1a1a1a;
+    padding: 10px;
+    background: #000;
+}
+
+.main-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+}
+
+/* Formulario */
+.modern-form .form-control {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #ffffff;       /* <--- ESTA LÍNEA HACE QUE EL TEXTO SEA BLANCO */
+    border-radius: 0;
+    padding: 15px;
+}
+
+/* Opcional: Para que el texto que escribes también sea blanco cuando el campo está seleccionado */
+.modern-form .form-control:focus {
+    border-color: var(--amber);
+    box-shadow: none;
+    color: #ffffff;       /* Asegura que al escribir siga siendo blanco */
+}
+
+/* Si quieres que el texto de ayuda (placeholder) sea gris claro y no negro: */
+.modern-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.modern-form .form-control:focus {
+    border-color: var(--amber);
+    box-shadow: none;
+}
+
+/* Iconos Redes Sociales [cite: 14] */
+.social-icon {
+    width: 35px;
+    margin: 0 15px;
+    cursor: pointer;
+    filter: grayscale(100%) brightness(0.5); /* Color oscuro inicial [cite: 15] */
+    transition: 0.4s;
+}
+
+@media (max-width: 768px) {
+    #menuList.active {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; 
+        left: 0; 
+        width: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        padding: 20px;
+        z-index: 2000; /* Super importante para móviles */
+        border-bottom: 2px solid var(--amber);
+    }
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px; /* Más pequeño */
+    height: 22px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #555;
+    border-radius: 34px;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background-color: var(--amber); /* Usamos tu color dorado */
+}
+
+input:checked + .slider::before {
+    transform: translateX(18px);
+}
+
+/* Estilos para el Modo Claro (Inverso a tu diseño) */
+body.light-mode {
+    background-color: #f4f4f4 !important;
+    color: #121212;
+}
+
+body.light-mode .hero-section {
+    filter: grayscale(20%) brightness(0.9);
+}
+
+body.light-mode .bg-dark-custom, 
+body.light-mode .bg-black {
+    background-color: #ffffff !important;
+    color: #000 !important;
+}
+
+@media (max-width: 768px) {
+    .main-img {
+        height: 300px; /* Más baja en móviles */
+        object-fit: cover;
+    }
+    
+    .display-2 {
+        font-size: 2.5rem; /* Título del Hero más chico en móvil */
+    }
+
+    /* 2. Switch de Modo Claro: Moverlo para que no tape el contenido */
+    .theme-switch-wrapper {
+        bottom: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        transform: scale(0.9); /* Un poco más pequeño en móvil */
+    }
+
+    #modoTexto {
+        font-size: 0.7rem;
+    }
+}
+
+/* 3. Formulario: Asegurar que los inputs ocupen todo el ancho sin salirse */
+.modern-form .form-control {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 4. Contenedor de la Galería: Que no tenga bordes gigantes en móvil */
+@media (max-width: 576px) {
+    .gallery-wrapper {
+        border-width: 5px;
+        padding: 5px;
+    }
+}
